@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Inventory Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Product Inventory Management System</h1></header>
+<main>
+<p id="msg" role="status"></p>
+<section>
+<h2>Products</h2>
+<form id="form-products">
+<input name="name" placeholder="Product name" aria-label="Product name" type="text"  required>
+<input name="sku" placeholder="SKU code" aria-label="SKU code" type="text"  required>
+<input name="quantity" placeholder="Quantity" aria-label="Quantity" type="number" min=0 step=any required>
+<input name="price" placeholder="Price" aria-label="Price" type="number" min=0 step=any required>
+<select aria-label="Category" required></select>
+<button type="submit">Save product</button><button type="reset">Clear</button>
+</form>
+<p><input id="search-products" placeholder="Search products" aria-label="Search products"></p>
+<div class="wrap"><table id="table-products"></table></div>
+</section>
+<section>
+<h2>Categories</h2>
+<form id="form-categories">
+<input name="name" placeholder="Category name" aria-label="Category name" type="text"  required>
+<input name="description" placeholder="Description" aria-label="Description" type="text"  required>
+<button type="submit">Save category</button><button type="reset">Clear</button>
+</form>
+<p><input id="search-categories" placeholder="Search categories" aria-label="Search categories"></p>
+<div class="wrap"><table id="table-categories"></table></div>
+</section>
+</main>
+<script>const SECTIONS = [{"path": "products", "fields": [["name", "Product name"], ["sku", "SKU code"], ["quantity", "Quantity"], ["price", "Price"]], "parent": {"key": "category", "label": "Category", "path": "categories"}}, {"path": "categories", "fields": [["name", "Category name"], ["description", "Description"]]}];</script>
+<script src="app.js"></script>
+</body>
+</html>
